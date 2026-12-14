@@ -1,0 +1,43 @@
+.transaction-dialog {
+  width: min(540px, calc(100vw - 32px)); max-width: none; max-height: min(90dvh, 850px); margin: auto;
+  padding: 0; overflow: auto; overscroll-behavior: contain; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--edge); border-radius: 18px; box-shadow: 0 24px 80px #10261e30;
+}
+.transaction-dialog::backdrop { background: #10261e70; }
+.transaction-form { display: grid; gap: 20px; padding: clamp(20px, 5vw, 28px); }
+.dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.dialog-heading h2 { font-size: 21px; }
+.dialog-heading p { margin-top: 5px; color: var(--muted); font-size: 13px; }
+.icon-button { flex: none; width: 40px; height: 40px; min-width: 40px; min-height: 40px; color: var(--muted); font-size: 24px; }
+.type-switch { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: var(--control-radius); background: var(--canvas); }
+.type-switch button { min-height: 40px; color: var(--muted); font-weight: 700; }
+.type-switch button[aria-pressed="true"] { color: var(--brand); background: var(--surface); box-shadow: 0 1px 4px #14251f16; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-field { display: grid; align-content: start; gap: 7px; min-width: 0; color: var(--ink); font-size: 13px; font-weight: 700; }
+.full-field { grid-column: 1 / -1; }
+.form-field > :is(input, select, textarea), .currency-input {
+  width: 100%; min-width: 0; min-height: 46px; padding: 10px 12px; border: 1px solid var(--edge); border-radius: var(--control-radius);
+  color: var(--ink); background: var(--surface); font: 500 14px/1.5 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+.form-field textarea { min-height: 82px; resize: vertical; }
+.form-field > :is(input, select, textarea):focus-visible, .currency-input:focus-within { outline: 3px solid var(--brand); outline-offset: 2px; }
+.form-field [aria-invalid="true"] { border-color: var(--expense); }
+.currency-input { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.currency-input input { width: 100%; min-width: 0; padding: 0; border: 0; outline: 0; color: var(--ink); background: transparent; font: inherit; }
+.currency-input:has(input[aria-invalid="true"]) { border-color: var(--expense); }
+.field-error { color: var(--expense); font-size: 12px; font-weight: 600; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; padding-top: 4px; }
+.delete-summary { display: grid; gap: 5px; padding: 14px; border-radius: var(--control-radius); background: var(--canvas); overflow-wrap: anywhere; }
+.delete-summary span { color: var(--muted); font-size: 12px; }
+@media (prefers-reduced-motion: no-preference) {
+  .transaction-dialog[open] { animation: dialog-enter .16s ease-out; }
+  @keyframes dialog-enter { from { opacity: .7; transform: translateY(5px) scale(.99); } }
+}
+@media (max-width: 480px) {
+  .transaction-dialog { width: calc(100vw - 20px); max-height: calc(100dvh - 20px); border-radius: 15px; }
+  .transaction-form { gap: 16px; }
+  .form-grid { grid-template-columns: 1fr; gap: 13px; }
+  .full-field { grid-column: auto; }
+  .dialog-actions { flex-wrap: wrap-reverse; }
+  .dialog-actions > button { flex: 1; }
+}

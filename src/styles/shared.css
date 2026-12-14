@@ -1,0 +1,31 @@
+.planning, .plan-card, .plan-grid, .plan-list { display: grid; gap: var(--space-4); min-width: 0; overflow-wrap: anywhere; }
+.plan-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.plan-card { align-content: start; gap: var(--space-3); }
+.plan-line, .plan-actions, .plan-progress { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; }
+.plan-line { justify-content: space-between; }
+.plan-line > *, .plan-stats > * { min-width: 0; }
+.plan-line button, .plan-actions button { gap: 6px; font-weight: 700; padding-inline: 12px; }
+.plan-actions { margin-top: auto; }
+.plan-actions .remove { color: var(--expense); }
+.plan-stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-4); margin: 0; }
+.plan-stats dt, .plan-detail { color: var(--muted); font-size: 13px; }
+.plan-stats dd, .plan-amount { font-size: clamp(19px, 2vw, 26px); font-weight: 750; margin: 2px 0 0; letter-spacing: -.03em; }
+.plan-progress { color: var(--brand); }
+.goal-progress { color: var(--savings); }
+.plan-card summary { cursor: pointer; font-weight: 700; color: var(--brand); padding-block: 12px; }
+.plan-actions button:disabled { opacity: .55; cursor: not-allowed; }
+.plan-progress progress { flex: 1; min-width: 0; height: 12px; accent-color: currentColor; }
+.plan-badge { font-weight: 700; color: var(--brand); border-radius: 20px; background: var(--nav-active); padding: 4px 10px; font-size: 12px; }
+.plan-badge.warning { background: var(--warning-soft); }
+.plan-badge.over { background: var(--danger-soft); }
+.planning .warning { color: var(--warning); }
+.planning .over { color: var(--expense); }
+.plan-list > * + * { padding-top: 12px; border-top: 1px solid var(--edge); }
+.planning a { color: var(--brand); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.planning a:hover { color: var(--emerald-900); }
+@media (max-width: 560px) {
+  .plan-stats { grid-template-columns: 1fr; gap: 8px; }
+  .plan-stats div { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .plan-stats dd { text-align: right; }
+  main:not(#dashboard) .sample { grid-column: 1 / -1; justify-self: start; }
+}

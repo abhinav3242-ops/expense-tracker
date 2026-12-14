@@ -1,0 +1,52 @@
+.time-chart { height: 230px; min-width: 0; }
+#trends .time-chart { height: 272px; }
+.legend { display: flex; gap: 18px; font-size: 13px; color: var(--muted); margin: 12px 0 18px; }
+.legend span, .breakdown li { display: flex; align-items: center; gap: 8px; }
+.legend span::before, .breakdown li::before {
+  content: '';
+  background: var(--dot, var(--emerald-500));
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+}
+.legend span + span { --dot: var(--coral); }
+.chart-tip {
+  font-size: 12px;
+  background: var(--ink);
+  color: var(--surface);
+  padding: 10px 14px;
+  border-radius: var(--control-radius);
+  box-shadow: 0 6px 20px #14251f22;
+}
+.chart-tip p { display: flex; justify-content: space-between; gap: 14px; margin-top: 3px; }
+#categories { container-type: inline-size; display: flex; flex-direction: column; }
+.breakdown { flex: 1; display: flex; align-items: center; gap: var(--gap); margin-top: 12px; }
+.donut { position: relative; width: 50%; height: 224px; min-width: 0; }
+.donut-label {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+.donut-label strong { color: var(--ink); font-size: clamp(16px, 4.7cqw, 22px); letter-spacing: -.04em; }
+.donut .recharts-tooltip-wrapper { z-index: 2; }
+.breakdown ul { list-style: none; padding: 0; margin: 0; flex: 1; display: grid; gap: 14px; font-size: 13px; }
+.breakdown b { margin-left: auto; }
+@container (max-width: 355px) {
+  .breakdown { flex-direction: column; gap: 10px; }
+  .donut { width: 100%; height: 165px; }
+  .breakdown ul { width: 100%; grid-template-columns: repeat(2, 1fr); gap: 8px 14px; font-size: 12px; }
+  .breakdown li { gap: 5px; }
+}
+@container (max-width: 290px) {
+  .breakdown ul { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .recharts-surface { animation: reveal .4s ease-out; }
+  @keyframes reveal { from { opacity: 0; } }
+}

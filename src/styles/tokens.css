@@ -1,0 +1,35 @@
+:root {
+  --emerald-900: #064e3b;
+  --emerald-700: #047857;
+  --emerald-500: #10b981;
+  --emerald-50: #ecfdf5;
+  --canvas: #f6f8f7;
+  --surface: #fff;
+  --ink: #14251f;
+  --muted: #52635d;
+  --edge: #e1e8e4;
+  --brand: var(--emerald-700);
+  --income: var(--brand);
+  --expense: #c2414b;
+  --savings: #4f46e5;
+  --warning: #895300;
+  --warning-soft: #fff4da;
+  --danger-soft: #fff0f1;
+  --coral: #fa8475;
+  --gold: #f4b747;
+  --blue: #6099e8;
+  --violet: #9680e5;
+  --aqua: #48c5c1;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --gap: clamp(var(--space-3), 1.5vw, var(--space-6));
+  --panel-pad: clamp(var(--space-4), 1.7vw, var(--space-6));
+  --radius: 16px;
+  --control-radius: 10px;
+  --nav-active: var(--emerald-50);
+  --sidebar: clamp(216px, 17vw, 248px);
+}
