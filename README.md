@@ -4,6 +4,8 @@ Expense Tracker is a personal finance app for tracking income, expenses and savi
 
 Your first visit starts with ₹0 balance, income and expenses. Open **Transactions** and choose **Add transaction** to record your first income or expense.
 
+**Live site:** [expense-tracker-one-xi-mauve.vercel.app](https://expense-tracker-one-xi-mauve.vercel.app)
+
 ## Features
 
 | Page | What you can do |
